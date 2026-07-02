@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>laximotech.ai | Working LMS Demo</title>
+    <meta name="description" content="Working local LMS demo with student enrollment, progress tracking, and admin management." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#catalogue">laximotech.ai</a>
+      <nav class="subject-tabs" aria-label="Subject navigation">
+        <button class="tab is-active" type="button" data-tab="ai">AI Fundamentals</button>
+        <button class="tab" type="button" data-tab="data">Data Science</button>
+        <button class="tab" type="button" data-tab="ml">Machine Learning</button>
+        <button class="tab" type="button" data-tab="nlp">NLP</button>
+        <button class="tab" type="button" data-tab="vision">Computer Vision</button>
+      </nav>
+      <div class="topbar-actions">
+        <label class="global-search">
+          <span aria-hidden="true">Search</span>
+          <input id="courseSearch" type="search" placeholder="Search courses..." />
+        </label>
+        <button class="link-button" type="button" id="authButton">Sign In</button>
+        <button class="ghost-outline is-hidden" type="button" id="logoutButton">Logout</button>
+        <button class="primary-button" type="button" data-get-started>Get Started</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="academy-hero" id="catalogue">
+        <div class="hero-copy">
+          <span class="pill" id="heroBadge">Category</span>
+          <h1 id="heroTitle">AI Fundamentals</h1>
+          <p id="heroText">Master the core concepts of Artificial Intelligence and build a rigorous foundation for your career.</p>
+          <div class="hero-meta">
+            <span id="heroCourseCount">12 courses</span>
+            <span id="heroHours">64 hours</span>
+            <span>Rs 399/course</span>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <img id="heroImage" src="assets/course-ai.png" alt="AI course preview" />
+          <div class="floating-score">
+            <span>Weekly goal</span>
+            <strong id="weeklyScore">0%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-row">
+        <div class="select-group">
+          <button type="button" data-level="all" class="is-active">All Levels</button>
+          <button type="button" data-level="Beginner">Beginner</button>
+          <button type="button" data-level="Intermediate">Intermediate</button>
+          <button type="button" data-level="Advanced">Advanced</button>
+        </div>
+        <div class="select-group">
+          <button type="button" data-sort="popular" class="is-active">Popular</button>
+          <button type="button" data-sort="duration">Duration</button>
+          <button type="button" data-sort="rating">Rating</button>
+        </div>
+        <p class="result-count"><span id="resultCount">0</span> results</p>
+      </section>
+
+      <section class="course-grid" id="courseGrid" aria-label="Course results"></section>
+
+      <nav class="pagination" aria-label="Pagination">
+        <button type="button" data-page-prev>Prev</button>
+        <button type="button" data-page="1" class="is-active">1</button>
+        <button type="button" data-page="2">2</button>
+        <button type="button" data-page="3">3</button>
+        <button type="button" data-page-next>Next</button>
+      </nav>
+
+      <section class="dashboard" id="dashboard">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow" id="dashboardMode">Student Dashboard</p>
+            <h2 id="welcomeTitle">Sign in to start learning.</h2>
+            <p id="welcomeCopy">Use Student Login to enroll in courses and track progress. Use Admin Login to manage courses and learners.</p>
+          </div>
+          <div class="stat-tiles" id="statTiles">
+            <div><strong id="streakValue">0</strong><span>Streak</span></div>
+            <div><strong id="xpValue">0</strong><span>Total XP</span></div>
+          </div>
+        </div>
+
+        <section class="login-gate" id="loginGate">
+          <div>
+            <p class="eyebrow">Private Progress</p>
+            <h3>Sign in to view your learning dashboard.</h3>
+            <p>Your enrolled courses, progress meter, XP, streak, quests, and certificates are hidden until you log in.</p>
+          </div>
+          <button class="primary-button" type="button" data-open-login>Sign In to Continue</button>
+        </section>
+
+        <div class="dashboard-grid" id="studentDashboard">
+          <section class="resume-panel">
+            <div class="progress-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="47"></circle>
+                <circle id="ringProgress" cx="60" cy="60" r="47"></circle>
+              </svg>
+              <strong id="resumePercent">0%</strong>
+              <span>Complete</span>
+            </div>
+            <div>
+              <span class="pill" id="activeStatus">No active course</span>
+              <p class="module-label" id="activeModule">Enroll in a course to begin</p>
+              <h3 id="activeLessonTitle">Your next lesson appears here</h3>
+              <p id="activeLessonMeta">Once enrolled, you can open the course, complete lessons, and earn XP.</p>
+              <div class="inline-actions">
+                <button class="primary-button" type="button" id="resumeCourse">Resume Learning</button>
+                <button class="ghost-outline" type="button" data-browse-all>Browse Courses</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="quest-panel">
+            <h3>Daily Quests <span id="questCount">0/3</span></h3>
+            <label><input type="checkbox" data-quest="lesson" /> Complete 1 lesson <small>Reward: +50 XP</small></label>
+            <label><input type="checkbox" data-quest="enroll" /> Enroll in a course <small>Reward: +30 XP</small></label>
+            <label><input type="checkbox" data-quest="progress" /> Reach 50% progress <small>Reward: +100 XP</small></label>
+          </aside>
+
+          <section class="enrolled-panel">
+            <div class="panel-title">
+              <h3>My Enrolled Courses</h3>
+              <button class="link-button" type="button" data-browse-all>Browse All</button>
+            </div>
+            <div class="enrolled-grid" id="enrolledGrid"></div>
+          </section>
+
+          <aside class="calendar-panel">
+            <h3>Learning Calendar</h3>
+            <div><span>Today</span><strong>Complete one lesson</strong></div>
+            <div><span>This week</span><strong>Finish module quiz</strong></div>
+            <div><span>Next</span><strong>Submit final project</strong></div>
+            <button type="button" data-calendar>Open Full Calendar</button>
+          </aside>
+
+          <aside class="path-recommendation">
+            <p class="eyebrow">Recommended Path</p>
+            <h3>ML Ops Specialist</h3>
+            <p>4 courses, 32 hours</p>
+            <button class="primary-button" type="button" data-path>View Path</button>
+          </aside>
+        </div>
+
+        <section class="admin-panel is-hidden" id="adminPanel">
+          <div class="admin-heading">
+            <div>
+              <p class="eyebrow">Admin Workspace</p>
+              <h2>Manage courses and student progress.</h2>
+              <p>Add courses, review enrollments, and adjust learner progress for this local demo.</p>
+            </div>
+            <button class="ghost-outline" type="button" id="seedDemoData">Restore Demo Data</button>
+          </div>
+
+          <div class="admin-grid">
+            <form class="admin-card" id="courseForm">
+              <h3>Add Course</h3>
+              <label>Course title<input name="title" required placeholder="Prompt Engineering Basics" /></label>
+              <label>
+                Subject
+                <select name="subject">
+                  <option value="ai">AI Fundamentals</option>
+                  <option value="data">Data Science</option>
+                  <option value="ml">Machine Learning</option>
+                  <option value="nlp">NLP</option>
+                  <option value="vision">Computer Vision</option>
+                </select>
+              </label>
+              <label>
+                Level
+                <select name="level">
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </label>
+              <label>Duration hours<input name="duration" type="number" min="1" value="12" required /></label>
+              <label>Summary<textarea name="summary" rows="4" required placeholder="What students will learn..."></textarea></label>
+              <button class="primary-button" type="submit">Add Course</button>
+            </form>
+
+            <section class="admin-card">
+              <div class="panel-title"><h3>Students</h3><span id="studentCount">0 learners</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Name</th><th>Role</th><th>Enrolled</th><th>Avg Progress</th></tr></thead>
+                  <tbody id="studentTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="admin-card wide">
+              <div class="panel-title"><h3>Course Management</h3><span id="courseCount">0 courses</span></div>
+              <div class="admin-course-list" id="adminCourseList"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="specialist-band" id="paths">
+        <div>
+          <p class="eyebrow">Learning Path Roadmap</p>
+          <h2>From theory to deployment.</h2>
+          <p>Follow a practical sequence: foundations, labs, project work, deployment, and certificate verification.</p>
+          <div class="roadmap-chips">
+            <span>Linear Algebra</span>
+            <span>Python</span>
+            <span>Model Training</span>
+            <span>Deployment</span>
+          </div>
+        </div>
+        <div class="certificate-card">
+          <span>OK</span>
+          <strong>Verified Certificate</strong>
+          <p>Unlock after completing a course.</p>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <h2>Stay ahead of the curve</h2>
+        <p>Get updates on course modules, AI research summaries, and technical workshops.</p>
+        <form id="newsletterForm">
+          <input type="email" placeholder="professional@email.com" required />
+          <button class="primary-button" type="submit">Subscribe</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal-backdrop is-hidden" id="authModal">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close-modal>x</button>
+        <p class="eyebrow">Secure Sign In</p>
+        <h2 id="authTitle">Enter your ID and password</h2>
+        <p id="authCopy">Credentials are checked against MongoDB users.</p>
+        <div class="auth-switch" aria-label="Authentication mode">
+          <button class="is-active" type="button" data-auth-mode="login">Sign In</button>
+          <button type="button" data-auth-mode="signup">Sign Up</button>
+        </div>
+        <form class="login-form" id="loginForm">
+          <label>
+            User ID
+            <input id="loginId" name="id" autocomplete="username" required placeholder="Enter your user ID" />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+          </label>
+          <button class="primary-button" type="submit">Sign In</button>
+          <p class="login-error" id="loginError" role="alert"></p>
+        </form>
+        <form class="login-form is-hidden" id="signupForm">
+          <label>
+            Full name
+            <input name="name" autocomplete="name" required placeholder="Your full name" />
+          </label>
+          <label>
+            User ID
+            <input name="id" autocomplete="username" required minlength="3" placeholder="Create a user ID" />
+          </label>
+          <label>
+            Email ID
+            <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Create a password" />
+          </label>
+          <button class="primary-button" type="submit">Create Student Account</button>
+          <p class="login-error" id="signupError" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="learnModal">
+      <div class="modal-card learning-modal">
+        <button class="modal-close" type="button" data-close-modal>x</button>
+        <p class="eyebrow" id="learnCategory">Course</p>
+        <h2 id="learnTitle">Course title</h2>
+        <p id="learnSummary">Course summary</p>
+        <div class="lesson-player">
+          <div class="fake-video"><span>Lesson Player</span><strong id="lessonName">Module 1: Foundation</strong></div>
+          <aside><h3>Curriculum</h3><ol id="lessonList"></ol></aside>
+        </div>
+        <div class="learn-actions">
+          <button class="primary-button" type="button" id="markLessonComplete">Mark Lesson Complete</button>
+          <button class="ghost-outline" type="button" id="downloadCertificate">Download Certificate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <div>
+        <strong>laximotech.ai</strong>
+        <p>Building the next generation of AI professionals through practical training.</p>
+      </div>
+      <nav>
+        <a href="#catalogue">Courses</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#paths">Career Paths</a>
+        <a href="mailto:hello@laximotech.ai">Contact Support</a>
+      </nav>
+    </footer>
+
+    <script src="app.js"></script>
+  <script src='https://cdn.jotfor.ms/agent/embedjs/019f2389d780700085cf5e9c1e80de9c38b2/embed.js'>
+  </script>
+  </body>
+</html>
